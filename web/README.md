@@ -1,6 +1,6 @@
 # Kumon Subtraction Web App
 
-This web version keeps the original Tkinter app's column subtraction and borrowing visual, then adds a child-friendly practice flow, stars, sound effects, progress tracking, and a small parent dashboard.
+This web version keeps the original Tkinter app's column subtraction and borrowing visual, then adds a child-friendly practice flow, stars, sound effects, progress tracking, and a small parent dashboard..
 
 ## Project Structure
 
