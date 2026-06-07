@@ -71,6 +71,7 @@ button {
 .topbar,
 .brand-lockup,
 .dashboard-heading,
+.question-control,
 .answer-control,
 .action-row {
   display: flex;
@@ -161,6 +162,46 @@ h3 {
   background: var(--blue);
   color: white;
   box-shadow: 0 8px 18px rgba(35, 87, 198, 0.24);
+}
+
+.question-form {
+  display: grid;
+  gap: 8px;
+  max-width: 620px;
+  width: 100%;
+  align-self: center;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fbfcff;
+}
+
+.question-form label {
+  color: var(--muted);
+  font-size: 0.95rem;
+  font-weight: 800;
+}
+
+.question-control {
+  gap: 10px;
+}
+
+.question-control input {
+  min-width: 0;
+  width: 100%;
+  min-height: 52px;
+  border: 2px solid var(--line);
+  border-radius: 8px;
+  padding: 0 16px;
+  color: var(--ink);
+  font-size: 1.15rem;
+  font-weight: 800;
+  outline: none;
+}
+
+.question-control input:focus {
+  border-color: var(--orange);
+  box-shadow: 0 0 0 4px rgba(245, 155, 33, 0.15);
 }
 
 .problem-board {
@@ -281,6 +322,7 @@ h3 {
 }
 
 .answer-control button,
+.question-control button,
 .next-button,
 .secondary-button {
   display: inline-flex;
@@ -293,11 +335,20 @@ h3 {
 }
 
 .answer-control button,
+.question-control button,
 .next-button {
   border: 0;
-  background: var(--green);
   color: white;
   padding: 0 18px;
+}
+
+.answer-control button,
+.next-button {
+  background: var(--green);
+}
+
+.question-control button {
+  background: var(--blue);
 }
 
 .feedback {
@@ -454,12 +505,14 @@ h3 {
     grid-template-columns: 28px repeat(var(--columns, 4), minmax(38px, 1fr));
   }
 
+  .question-control,
   .answer-control,
   .action-row {
     align-items: stretch;
     flex-direction: column;
   }
 
+  .question-control button,
   .answer-control button,
   .next-button,
   .secondary-button {

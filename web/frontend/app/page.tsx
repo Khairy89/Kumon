@@ -5,6 +5,7 @@ import {
   BarChart3,
   Check,
   ChevronRight,
+  PencilLine,
   RotateCcw,
   Sparkles,
   Star,
@@ -120,6 +121,7 @@ declare global {
 export default function Home() {
   const [difficulty, setDifficulty] = useState<Difficulty>("medium");
   const [problem, setProblem] = useState<Problem>(starterProblem);
+  const [customQuestion, setCustomQuestion] = useState("304-128");
   const [answer, setAnswer] = useState("");
   const [feedback, setFeedback] = useState("Ready for your next subtraction mission.");
   const [lastCorrect, setLastCorrect] = useState<boolean | null>(null);
@@ -159,6 +161,35 @@ export default function Home() {
     setAnswer("");
     setLastCorrect(null);
     setFeedback("Line up the columns, then subtract from right to left.");
+  }
+
+  function loadCustomQuestion(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+
+    const match = customQuestion.replace(/\s/g, "").match(/^(\d+)-(\d+)$/);
+    if (!match) {
+      setLastCorrect(false);
+      setFeedback("Type one question like 304-128.");
+      return;
+    }
+
+    const minuend = Number(match[1]);
+    const subtrahend = Number(match[2]);
+    if (subtrahend > minuend) {
+      setLastCorrect(false);
+      setFeedback("Use a first number that is bigger than the second number.");
+      return;
+    }
+
+    setProblem({
+      minuend,
+      subtrahend,
+      answer: minuend - subtrahend,
+      difficulty,
+    });
+    setAnswer("");
+    setLastCorrect(null);
+    setFeedback("Your question is loaded. Solve it one column at a time.");
   }
 
   async function submitAnswer(event: FormEvent<HTMLFormElement>) {
@@ -242,6 +273,22 @@ export default function Home() {
             </button>
           ))}
         </div>
+
+        <form className="question-form" onSubmit={loadCustomQuestion}>
+          <label htmlFor="custom-question">Your question</label>
+          <div className="question-control">
+            <input
+              id="custom-question"
+              value={customQuestion}
+              onChange={(event) => setCustomQuestion(event.target.value)}
+              placeholder="304-128"
+            />
+            <button type="submit">
+              <PencilLine size={20} />
+              Load
+            </button>
+          </div>
+        </form>
 
         <div
           className="problem-board"
